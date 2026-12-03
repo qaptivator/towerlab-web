@@ -1,7 +1,7 @@
 ---
 title: Box Selector
 description: Select every part inside a box in one click.
-date: 2026-10-21
+date: 2026-12-01
 ---
 
 A lot of tower work is “everything in this volume.” Doing that by hand is slow, and it is easy to miss a part tucked into a corner. Box Selector uses parts, models, or folders you already have as the boxes, then selects what is inside them.

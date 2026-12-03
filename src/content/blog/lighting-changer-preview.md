@@ -1,7 +1,7 @@
 ---
 title: Lighting Changer Preview
 description: Preview, undo, and export lighting changers without a playtest.
-date: 2026-09-16
+date: 2026-11-30
 ---
 
 Checking a lighting changer used to mean starting a playtest, looking around, and stopping it again. Lighting Changer Preview applies the changer in the viewport you already have open.
