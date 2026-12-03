@@ -1,0 +1,23 @@
+---
+const path = Astro.url.pathname;
+const toolsActive = path.startsWith("/plugins");
+const blogActive = path.startsWith("/blog");
+
+const link = "text-sm text-muted transition-colors hover:text-ink";
+const current = "text-sm text-ink";
+---
+
+<header class="border-b border-border-subtle">
+	<div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4">
+		<a href="/" class="flex min-w-0 items-center gap-2.5">
+			<img src="/favicon.svg" alt="" width="22" height="22" class="shrink-0" />
+			<span class="truncate font-display text-base tracking-tight">TowerLab</span>
+		</a>
+		<nav class="flex shrink-0 items-center gap-5 sm:gap-7" aria-label="Primary">
+			<a href="/#tools" class={toolsActive ? current : link}>Tools</a>
+			<a href="/blog" class={blogActive ? current : link} aria-current={blogActive ? "page" : undefined}>
+				Blog
+			</a>
+		</nav>
+	</div>
+</header>

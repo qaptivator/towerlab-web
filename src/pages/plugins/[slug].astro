@@ -1,0 +1,51 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { plugins } from "../../data/plugins";
+
+export function getStaticPaths() {
+	return plugins.map((plugin) => ({
+		params: { slug: plugin.slug },
+		props: { plugin },
+	}));
+}
+
+const { plugin } = Astro.props;
+---
+
+<Layout title={plugin.name} description={plugin.summary}>
+	<article class="mx-auto max-w-3xl px-5 pt-14 pb-24 sm:pt-20">
+		<a href="/#tools" class="text-sm text-dim transition-colors hover:text-ink">All tools</a>
+		<h1 class="mt-6 text-4xl leading-tight text-ink sm:text-5xl">{plugin.name}</h1>
+		<p class="mt-5 text-lg leading-relaxed text-muted">{plugin.summary}</p>
+		<div class="mt-8 space-y-5 text-base leading-relaxed text-muted">
+			{plugin.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+		</div>
+		{
+			plugin.credit && (
+				<p class="mt-8 text-sm leading-relaxed text-dim">{plugin.credit}</p>
+			)
+		}
+		<div class="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm">
+			<a
+				href={plugin.storeUrl}
+				class="text-mint underline-offset-4 hover:underline"
+				target="_blank"
+				rel="noreferrer"
+			>
+				Get the plugin
+			</a>
+			{
+				plugin.videoUrl && (
+					<a
+						href={plugin.videoUrl}
+						class="text-mint underline-offset-4 hover:underline"
+						target="_blank"
+						rel="noreferrer"
+					>
+						Watch a demo
+					</a>
+				)
+			}
+		</div>
+	</article>
+</Layout>

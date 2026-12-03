@@ -1,0 +1,26 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PluginCard from "../components/PluginCard.astro";
+import { plugins } from "../data/plugins";
+---
+
+<Layout>
+	<section class="relative overflow-hidden">
+		<div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+		<div class="relative mx-auto max-w-5xl px-5 pt-20 pb-16 sm:pt-28 sm:pb-24 md:pt-36">
+			<h1 class="max-w-3xl text-4xl leading-[1.1] text-ink sm:text-5xl md:text-6xl">
+				Making building better, one tool at a time.
+			</h1>
+			<p class="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+				We build useful, accessible tools that improve the creative process — from small
+				everyday conveniences to entirely new workflows.
+			</p>
+		</div>
+	</section>
+
+	<section id="tools" class="mx-auto max-w-5xl scroll-mt-8 px-5 pb-24">
+		<div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+			{plugins.map((plugin) => <PluginCard plugin={plugin} />)}
+		</div>
+	</section>
+</Layout>

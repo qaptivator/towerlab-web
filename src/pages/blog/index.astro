@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+
+const posts = (await getCollection("blog")).sort(
+	(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const format = new Intl.DateTimeFormat("en", {
+	month: "long",
+	day: "numeric",
+	year: "numeric",
+});
+---
+
+<Layout title="Blog" description="Notes from TowerLab on tools for Roblox Studio.">
+	<section class="mx-auto max-w-3xl px-5 pt-14 pb-24 sm:pt-20">
+		<h1 class="text-4xl text-ink sm:text-5xl">Blog</h1>
+		<ul class="mt-12 divide-y divide-border-subtle border-y border-border-subtle">
+			{
+				posts.map((post) => (
+					<li>
+						<a href={`/blog/${post.id}`} class="block py-7 transition-colors hover:bg-subtle">
+							<p class="font-mono text-xs text-dim">{format.format(post.data.date)}</p>
+							<h2 class="mt-2 text-2xl text-ink">{post.data.title}</h2>
+							<p class="mt-2 max-w-xl leading-relaxed text-muted">{post.data.description}</p>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+</Layout>

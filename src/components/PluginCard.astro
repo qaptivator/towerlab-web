@@ -1,0 +1,17 @@
+---
+import type { Plugin } from "../data/plugins";
+
+interface Props {
+	plugin: Plugin;
+}
+
+const { plugin } = Astro.props;
+---
+
+<a
+	href={`/plugins/${plugin.slug}`}
+	class="group flex flex-col border border-border-subtle bg-raised p-6 transition-colors hover:border-border-prominent hover:bg-container sm:p-7"
+>
+	<h2 class="text-xl text-ink">{plugin.name}</h2>
+	<p class="mt-3 text-[0.95rem] leading-relaxed text-muted">{plugin.summary}</p>
+</a>
