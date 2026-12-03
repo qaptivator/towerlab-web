@@ -3,4 +3,4 @@ dist
 .astro
 .git
 .github
-*.txt
+.dev
