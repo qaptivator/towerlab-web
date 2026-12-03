@@ -51,3 +51,15 @@ export const plugins: Plugin[] = [
 export function getPlugin(slug: string) {
 	return plugins.find((plugin) => plugin.slug === slug);
 }
+
+export function youtubeEmbedUrl(url: string) {
+	try {
+		const parsed = new URL(url);
+		const id =
+			parsed.searchParams.get("v") ??
+			(parsed.hostname === "youtu.be" ? parsed.pathname.slice(1) : null);
+		return id ? `https://www.youtube-nocookie.com/embed/${id}` : undefined;
+	} catch {
+		return undefined;
+	}
+}

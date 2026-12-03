@@ -1,0 +1,59 @@
+---
+import { Image } from "astro:assets";
+import type { Plugin } from "../data/plugins";
+import { youtubeEmbedUrl } from "../data/plugins";
+import { pluginIcons } from "../data/icons";
+
+interface Props {
+	plugin: Plugin;
+	reverse?: boolean;
+}
+
+const { plugin, reverse = false } = Astro.props;
+const icon = pluginIcons[plugin.slug];
+const embed = plugin.videoUrl ? youtubeEmbedUrl(plugin.videoUrl) : undefined;
+---
+
+<article
+	class:list={[
+		"flex flex-col gap-8 border border-white/10 bg-white/[0.025] p-6 sm:p-8 md:items-center md:gap-12",
+		embed && (reverse ? "md:flex-row-reverse" : "md:flex-row"),
+	]}
+>
+	<div class:list={["min-w-0", embed && "md:w-[42%] md:shrink-0"]}>
+		<div class="flex items-center gap-3.5">
+			{
+				icon && (
+					<Image
+						src={icon}
+						alt=""
+						width={44}
+						height={44}
+						class="size-11 shrink-0 rounded-lg"
+					/>
+				)
+			}
+			<h2 class="text-2xl leading-tight text-ink sm:text-[1.7rem]">
+				<a href={`/plugins/${plugin.slug}`} class="transition-colors hover:text-mint">
+					{plugin.name}
+				</a>
+			</h2>
+		</div>
+		<p class="mt-5 text-base leading-relaxed text-muted">{plugin.paragraphs[0]}</p>
+	</div>
+	{
+		embed && (
+			<div class="min-w-0 flex-1 overflow-hidden rounded-lg bg-black/50 ring-1 ring-white/10">
+				<iframe
+					class="aspect-video w-full"
+					src={embed}
+					title={`${plugin.name} demo`}
+					loading="lazy"
+					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+					referrerpolicy="strict-origin-when-cross-origin"
+					allowfullscreen
+				/>
+			</div>
+		)
+	}
+</article>
