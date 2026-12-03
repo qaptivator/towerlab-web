@@ -4,7 +4,7 @@ import Layout from "../layouts/Layout.astro";
 import PluginCard from "../components/PluginCard.astro";
 import PluginSpotlight from "../components/PluginSpotlight.astro";
 import teaser from "../assets/TowerLab_Teaser2.png";
-import gradientBg from "../assets/GradientBg.jpeg";
+import gradientBg from "../assets/GradientBg.png";
 import { plugins } from "../data/plugins";
 ---
 
@@ -14,15 +14,15 @@ import { plugins } from "../data/plugins";
 			src={gradientBg}
 			alt=""
 			aria-hidden="true"
-			class="pointer-events-none -z-10 absolute inset-0 h-full w-full object-top select-none opacity-100 [mask-image:linear-gradient(to_bottom,black_0%,black_60%,transparent_100%)]"
+			class="pointer-events-none -z-10 absolute inset-0 h-full w-full object-top select-none [mask-image:linear-gradient(to_bottom,black_0%,black_90%,transparent_100%)]"
 		/>
-		<div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+		<!--<div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>-->
 		<div class="relative mx-auto max-w-5xl px-5 pt-20 pb-16 sm:pt-28 sm:pb-24 md:pt-36">
 			<svg
 				aria-hidden="true"
 				viewBox="0 0 24 24"
 				xmlns="http://www.w3.org/2000/svg"
-				class="pointer-events-none absolute top-1/2 -right-12 h-72 w-72 -translate-y-1/2 fill-current text-ink/[0.04] select-none sm:right-2 sm:h-[24rem] sm:w-[24rem] md:-right-4 md:h-[26rem] md:w-[26rem] lg:h-[32rem] lg:w-[32rem]"
+				class="[mask-image:linear-gradient(to_bottom,transparent_0%,black_50%,transparent_95%)] pointer-events-none absolute top-1/2 -right-12 h-72 w-72 -translate-y-1/2 fill-current text-ink/[0.04] select-none sm:right-2 sm:h-[24rem] sm:w-[24rem] md:-right-4 md:h-[26rem] md:w-[26rem] lg:h-[32rem] lg:w-[32rem]"
 			>
 				<path
 					d="M 13.936 15.356 L 1.826 12.112 L 0 18.93 L 18.928 24 L 21.608 14.01 L 14.79 12.18 L 13.936 15.356 Z M 5.072 0 L 2.394 9.992 L 9.21 11.822 L 10.064 8.644 L 22.174 11.89 L 24 5.072 L 5.072 0 Z"
