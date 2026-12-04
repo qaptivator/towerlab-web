@@ -15,7 +15,7 @@ export const plugins: Plugin[] = [
 		summary:
 			"Preview, undo, and export Lighting changers without playtesting.",
 		paragraphs: [
-			"Select a Lighting changer and see it in the viewport you already have open. Select several and preview them together. Undo restores the lighting from before the first preview, and you can forget that backup once you are done with it.",
+			"Select a Lighting Changer and see it in the viewport without entering Play mode. Select several and preview them together. Undo restores the lighting from before the first preview, or you can export the current lighting as a v5.5 or v6 module script.",
 			"Replace shows only the changers you selected. Stack layers each new preview on top of the last, so you can build a look up piece by piece.",
 			"When the lighting is right, export writes it back out as a changer: one script for v6, or one script per effect for v5.5. It is built for Eternal Towers of Hell lighting changers, and it leaves reverters alone.",
 		],
@@ -39,9 +39,9 @@ export const plugins: Plugin[] = [
 		slug: "button-manager",
 		name: "Button Manager",
 		summary:
-			"See every button in a tower, the platforms it controls, and the color it belongs to.",
+			"Explore color groups and buttons, highlight their platforms, and preview their pressed states.",
 		paragraphs: [
-			"Open it on an Eternal Towers of Hell tower and the buttons are listed with the platforms they control and the color group they share. Search for one, or click a color to select that whole group.",
+			"Browse every button in a tower, along with its connected platforms and color group. Search for individual color groups, or preview how a button and platforms look like when pressed.",
 			"Select a button and its platforms are outlined in the viewport. Press previews the pressed state. Unpress, or leaving the panel, puts the button back. Those previews are saved in the place, so a Studio crash does not leave a button stuck down.",
 			"Arrows can be drawn the way Tower Creator draws them. Written for EToH v6 and v5.5.",
 		],
