@@ -12,7 +12,8 @@ export const plugins: Plugin[] = [
 	{
 		slug: "lighting-changer-preview",
 		name: "Lighting Changer Preview",
-		summary: "Preview, undo, and export Lighting changers without playtesting.",
+		summary:
+			"Preview, undo, and export Lighting changers without playtesting.",
 		paragraphs: [
 			"Select a Lighting changer and see it in the viewport you already have open. Select several and preview them together. Undo restores the lighting from before the first preview, and you can forget that backup once you are done with it.",
 			"Replace shows only the changers you selected. Stack layers each new preview on top of the last, so you can build a look up piece by piece.",
@@ -45,6 +46,7 @@ export const plugins: Plugin[] = [
 			"Arrows can be drawn the way Tower Creator draws them. Written for EToH v6 and v5.5.",
 		],
 		storeUrl: "https://create.roblox.com/store/asset/102588250960718",
+		videoUrl: "https://www.youtube.com/watch?v=536xdCWU29o",
 	},
 ];
 
