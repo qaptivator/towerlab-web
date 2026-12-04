@@ -9,42 +9,44 @@ import { plugins } from "../data/plugins";
 ---
 
 <Layout>
-	<section class="relative overflow-hidden">
-		<Image
-			src={gradientBg}
-			alt=""
-			aria-hidden="true"
-			class="pointer-events-none -z-10 absolute inset-0 h-full w-full object-top select-none [mask-image:linear-gradient(to_bottom,black_0%,black_90%,transparent_100%)]"
-		/>
-		<!--<div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>-->
-		<div class="relative mx-auto max-w-5xl px-5 pt-20 pb-16 sm:pt-28 sm:pb-24 md:pt-36">
-			<svg
+	<div class="w-screen min-h-screen">
+		<section class="relative overflow-hidden">
+			<Image
+				src={gradientBg}
+				alt=""
 				aria-hidden="true"
-				viewBox="0 0 24 24"
-				xmlns="http://www.w3.org/2000/svg"
-				class="[mask-image:linear-gradient(to_bottom,transparent_0%,black_50%,transparent_100%)] pointer-events-none absolute top-1/2 -right-12 h-72 w-72 -translate-y-1/2 fill-current text-ink/[0.05] select-none sm:right-2 sm:h-[24rem] sm:w-[24rem] md:-right-4 md:h-[26rem] md:w-[26rem] lg:h-[32rem] lg:w-[32rem]"
-			>
-				<path
-					d="M 13.936 15.356 L 1.826 12.112 L 0 18.93 L 18.928 24 L 21.608 14.01 L 14.79 12.18 L 13.936 15.356 Z M 5.072 0 L 2.394 9.992 L 9.21 11.822 L 10.064 8.644 L 22.174 11.89 L 24 5.072 L 5.072 0 Z"
-				></path>
-			</svg>
-
-			<div class="relative z-10">
-				<h1 class="max-w-3xl text-4xl leading-[1.1] text-ink sm:text-5xl md:text-6xl">
-					Tools for tower builders.
-				</h1>
-				<p class="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-					Plugins for Roblox Studio that make building EToH towers a little less tedious.
-				</p>
+				class="pointer-events-none -z-10 absolute inset-0 h-full w-full object-top select-none [mask-image:linear-gradient(to_bottom,black_0%,black_90%,transparent_100%)]"
+			/>
+			<!--<div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>-->
+			<div class="relative mx-auto max-w-5xl px-5 pt-20 pb-16 sm:pt-28 sm:pb-24 md:pt-36">
+				<svg
+					aria-hidden="true"
+					viewBox="0 0 24 24"
+					xmlns="http://www.w3.org/2000/svg"
+					class="[mask-image:linear-gradient(to_bottom,transparent_0%,black_50%,transparent_100%)] pointer-events-none absolute top-1/2 -right-12 h-72 w-72 -translate-y-1/2 fill-current text-ink/[0.05] select-none sm:right-2 sm:h-[24rem] sm:w-[24rem] md:-right-4 md:h-[26rem] md:w-[26rem] lg:h-[32rem] lg:w-[32rem]"
+				>
+					<path
+						d="M 13.936 15.356 L 1.826 12.112 L 0 18.93 L 18.928 24 L 21.608 14.01 L 14.79 12.18 L 13.936 15.356 Z M 5.072 0 L 2.394 9.992 L 9.21 11.822 L 10.064 8.644 L 22.174 11.89 L 24 5.072 L 5.072 0 Z"
+					></path>
+				</svg>
+	
+				<div class="relative z-10">
+					<h1 class="max-w-3xl text-4xl leading-[1.1] text-ink sm:text-5xl md:text-6xl">
+						Tools for tower builders.
+					</h1>
+					<p class="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+						Plugins for Roblox Studio that make building EToH towers a little less tedious.
+					</p>
+				</div>
 			</div>
-		</div>
-	</section>
-
-	<section id="tools" class="mx-auto max-w-5xl scroll-mt-8 px-5 pb-16">
-		<div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-			{plugins.map((plugin) => <PluginCard plugin={plugin} />)}
-		</div>
-	</section>
+		</section>
+	
+		<section id="tools" class="mx-auto max-w-5xl scroll-mt-8 px-5 pb-16">
+			<div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+				{plugins.map((plugin) => <PluginCard plugin={plugin} />)}
+			</div>
+		</section>
+	</div>
 
 	<section class="mx-auto max-w-5xl space-y-6 px-5 pb-8 sm:space-y-8" aria-label="Plugin demos">
 		{plugins.map((plugin, index) => <PluginSpotlight plugin={plugin} reverse={index % 2 === 1} />)}
@@ -52,6 +54,6 @@ import { plugins } from "../data/plugins";
 
 	<section class="mx-auto max-w-5xl px-5 pt-16 pb-20">
 		<div class="text-sm leading-relaxed text-dim text-center w-full mb-2">A little teaser...</div>
-		<Image src={teaser} alt="A new Era of Building." class="w-full" />
+		<Image src={teaser} alt="A new Era of Building." class="w-full rounded-2xl" />
 	</section>
 </Layout>

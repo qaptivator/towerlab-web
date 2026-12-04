@@ -12,11 +12,12 @@ interface Props {
 const { plugin, reverse = false } = Astro.props;
 const icon = pluginIcons[plugin.slug];
 const embed = plugin.videoUrl ? youtubeEmbedUrl(plugin.videoUrl) : undefined;
+// border border-white/10 bg-white/[0.025]
 ---
 
 <article
 	class:list={[
-		"flex flex-col gap-8 border border-white/10 bg-white/[0.025] p-6 sm:p-8 md:items-center md:gap-12",
+		"flex flex-col gap-8  p-6 sm:p-8 md:items-center md:gap-12",
 		embed && (reverse ? "md:flex-row-reverse" : "md:flex-row"),
 	]}
 >
